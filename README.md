@@ -1,11 +1,11 @@
-# 🧠 NotesMind — Document Intelligence RAG System
+#  NotesMind — Document Intelligence RAG System
 
 > **Turn your handwritten notes into an interactive, intelligent study assistant.**
 > Chat with your PDFs, generate comprehensive summaries, take adaptive quizzes, and export beautifully formatted study reports — all powered by a **fully local AI stack**. No cloud APIs for LLM, no subscription fees, complete privacy.
 
 ---
 
-## 🎨 Features & Aesthetics
+## Features & Aesthetics
 - **Premium Light SaaS UI**: A beautiful, bright interface featuring glassmorphism, responsive components, smooth animations, and a modern slate/indigo/cyan color palette.
 - **Handwritten OCR Integration**: Uses Google Cloud Vision API for robust handwritten text extraction (with Tesseract.js fallback).
 - **Local RAG Stack**: Complete privacy and local execution for embeddings and generation using Ollama and Qdrant.
@@ -16,7 +16,7 @@
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 The system is split into a Next.js App Router frontend and an Express.js backend. The backend manages PDF parsing, image extraction, OCR, chunking, embedding, vector storage, and RAG retrieval. 
 
@@ -29,7 +29,7 @@ graph TD
     classDef db fill:#fff1f2,stroke:#fecdd3,stroke-width:2px,color:#9f1239;
 
     %% Nodes
-    User(("👨‍💻 User"))
+    User((" User"))
     
     subgraph Frontend ["Next.js Frontend (React, Tailwind)"]
         UI["UI / Upload / Chat Dashboard"]:::frontend
@@ -95,7 +95,7 @@ graph TD
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -111,7 +111,7 @@ graph TD
 > 1. Download compiled Windows binaries: [poppler-windows](https://github.com/oschwartz10612/poppler-windows/releases)
 > 2. Extract and add the `bin/` folder to your system PATH, **OR** set it explicitly in `backend/.env` using the `POPPLER_PATH` variable.
 
-### 1️⃣ Start external services
+###  Start external services
 
 **Qdrant:**
 Ensure Qdrant is running on port 6333 (its default).
@@ -126,7 +126,7 @@ ollama run gemma3:4b
 ollama pull nomic-embed-text
 ```
 
-### 2️⃣ Configure Environment Variables
+### Configure Environment Variables
 
 Create a `.env` file in the `backend/` directory:
 
@@ -139,7 +139,7 @@ POPPLER_PATH=C:\path\to\poppler\bin # Only required on Windows if not in PATH
 GOOGLE_APPLICATION_CREDENTIALS=C:\path\to\your\gcp\service-account-key.json # Required for Google Vision API
 ```
 
-### 3️⃣ Start the Backend
+###  Start the Backend
 
 ```bash
 cd backend
@@ -149,7 +149,7 @@ npm run dev
 The API will run on **http://localhost:3001**.
 Verify health at `GET http://localhost:3001/health`
 
-### 4️⃣ Start the Frontend
+### Start the Frontend
 
 ```bash
 cd frontend
@@ -160,7 +160,7 @@ The web interface will run on **http://localhost:3000**.
 
 ---
 
-## 📖 How to Use
+## How to Use
 
 1. Open **http://localhost:3000** in your browser.
 2. Drag & drop a handwritten PDF (Keep it under 25 pages for optimal speed during OCR).
@@ -175,7 +175,7 @@ The web interface will run on **http://localhost:3000**.
 
 ---
 
-## ⚡ API Reference
+## API Reference
 
 - **`POST /upload`**: Accepts a `multipart/form-data` PDF file. Executes OCR, chunking, embedding, and storage. Returns a `doc_id`.
 - **`POST /chat`**: Takes `{ question, doc_id, history }` and returns an LLM-generated answer alongside vector-searched source pages.
@@ -185,7 +185,7 @@ The web interface will run on **http://localhost:3000**.
 
 ---
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 - **`Error: pdf-poppler`**: Ensure your `POPPLER_PATH` route correctly ends at the `bin/` folder of your poppler installation.
 - **Poor OCR Quality**: Handwritten notes must be legible. If Google Cloud Vision fails (e.g., missing credentials), the system falls back to Tesseract, which may struggle with very messy cursive.
