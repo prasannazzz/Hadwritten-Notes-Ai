@@ -1,0 +1,35 @@
+# ── Node ─────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Environment / secrets ─────────────────
+.env
+.env.local
+.env.*.local
+
+# ── OS ───────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editors ──────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Backend uploads & generated images ───
+backend/uploads/
+backend/node_modules/
+backend/images/
+
+# ── Frontend build ────────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# ── Logs ─────────────────────────────────
+*.log
+logs/

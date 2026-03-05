@@ -1,0 +1,9 @@
+# Frontend-specific ignores (root .gitignore covers the rest)
+
+# Next.js build artifacts
+.next/
+out/
+
+# TypeScript build info
+*.tsbuildinfo
+next-env.d.ts
