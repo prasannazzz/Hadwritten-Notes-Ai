@@ -7,3 +7,6 @@ out/
 # TypeScript build info
 *.tsbuildinfo
 next-env.d.ts
+
+# PDF.js worker (copied from node_modules — regenerate with: npm run dev)
+public/pdf.worker.min.js

@@ -7,8 +7,11 @@ const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
 
-const uploadRoute = require('./routes/upload');
-const chatRoute = require('./routes/chat');
+const uploadRoute  = require('./routes/upload');
+const chatRoute    = require('./routes/chat');
+const summaryRoute = require('./routes/summary');
+const quizRoute    = require('./routes/quiz');
+const reportRoute  = require('./routes/report');
 const { ensureCollection } = require('./qdrant/client');
 
 const app = express();
@@ -34,6 +37,9 @@ dirs.forEach((dir) => {
 // ── Routes ────────────────────────────────────────────────────────────────────
 app.use('/upload', uploadRoute);
 app.use('/chat', chatRoute);
+app.use('/summary', summaryRoute);
+app.use('/quiz', quizRoute);
+app.use('/report', reportRoute);
 
 app.get('/health', (req, res) => res.json({ status: 'ok', time: new Date() }));
 

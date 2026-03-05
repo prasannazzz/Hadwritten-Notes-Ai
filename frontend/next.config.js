@@ -1,5 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Give the upload proxy up to 10 minutes (OCR + embedding on 25-page PDFs is slow)
+  experimental: {
+    proxyTimeout: 600_000,
+  },
+
   // Turbopack config (Next.js 16 default bundler)
   turbopack: {
     resolveAlias: {
