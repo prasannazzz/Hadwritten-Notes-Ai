@@ -55,20 +55,35 @@ async function deleteDocPoints(docId) {
 
 /**
  * Upsert a batch of points into the collection.
- * @param {Array<{ id: string, vector: number[], payload: object }>} points
+ * Auto-recreates the collection if Qdrant restarted and lost it (404).
+ * @param {Array<{ vector: number[], payload: object }>} points
  */
 async function upsertPoints(points) {
-  // Qdrant requires numeric IDs; we convert uuid-style ids to uint64 by hashing
   const formatted = points.map((p, idx) => ({
     id: idx + Date.now(), // unique numeric id
     vector: p.vector,
     payload: p.payload,
   }));
 
-  await client.upsert(COLLECTION, {
-    wait: true,
-    points: formatted,
-  });
+  async function doUpsert() {
+    await client.upsert(COLLECTION, { wait: true, points: formatted });
+  }
+
+  try {
+    await doUpsert();
+  } catch (err) {
+    // If collection disappeared (Qdrant restart without volume), recreate and retry
+    if (err?.status === 404 || err?.data?.status?.error?.includes("doesn't exist")) {
+      console.warn(`⚠️  Collection missing — recreating ${COLLECTION} and retrying…`);
+      await client.createCollection(COLLECTION, {
+        vectors: { size: VECTOR_SIZE, distance: 'Cosine' },
+      });
+      console.log(`✅ Recreated Qdrant collection: ${COLLECTION}`);
+      await doUpsert(); // retry
+    } else {
+      throw err;
+    }
+  }
 }
 
 /**
