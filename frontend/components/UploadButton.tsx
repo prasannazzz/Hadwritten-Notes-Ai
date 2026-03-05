@@ -88,14 +88,15 @@ export default function UploadButton({ onSuccess }: Props) {
             onDrop={handleDrop}
             onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
             onDragLeave={() => setDragOver(false)}
-            className="relative rounded-2xl border-2 border-dashed transition-all duration-300 p-10 text-center cursor-pointer"
-            style={{
-                borderColor: dragOver ? 'var(--brand)' : 'rgba(255,255,255,0.1)',
-                background: dragOver ? 'rgba(92,124,250,0.06)' : 'var(--surface)',
-                boxShadow: dragOver ? '0 0 40px rgba(92,124,250,0.15)' : 'none',
-            }}
+            className={`relative rounded-3xl border-2 transition-all duration-500 p-12 text-center cursor-pointer overflow-hidden ${dragOver
+                ? 'border-indigo-400 bg-indigo-500/10 shadow-[0_0_50px_-12px_rgba(99,102,241,0.5)]'
+                : 'border-indigo-500/20 border-dashed hover:border-indigo-500/40 hover:bg-indigo-500/5 bg-transparent'
+                }`}
             onClick={() => stage === 'idle' && document.getElementById('pdf-input')?.click()}
         >
+            {/* Ambient inner glow when dragging */}
+            <div className={`absolute inset-0 bg-gradient-to-b from-indigo-500/10 to-transparent transition-opacity duration-500 pointer-events-none ${dragOver ? 'opacity-100' : 'opacity-0'}`} />
+
             <input
                 id="pdf-input"
                 type="file"
@@ -105,56 +106,68 @@ export default function UploadButton({ onSuccess }: Props) {
             />
 
             {stage === 'idle' && (
-                <div className="flex flex-col items-center gap-3 animate-fade-in">
-                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center"
-                        style={{ background: 'rgba(92,124,250,0.12)' }}>
-                        <Upload size={24} style={{ color: 'var(--brand)' }} />
+                <div className="flex flex-col items-center gap-4 animate-fade-in relative z-10">
+                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-inner transition-transform group-hover:scale-105 duration-300"
+                        style={{ background: 'linear-gradient(135deg, rgba(79,70,229,0.15), rgba(6,182,212,0.1))' }}>
+                        <Upload size={28} className="text-indigo-600" />
                     </div>
                     <div>
-                        <p className="font-semibold text-base">Drop your handwritten PDF here</p>
-                        <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>
-                            or click to browse · PDF up to 50 MB
+                        <p className="font-semibold text-lg text-slate-800 tracking-tight">Select or drag PDF to analyze</p>
+                        <p className="text-sm mt-1.5 font-medium text-slate-500">
+                            Up to 50 MB · Unlimited extraction
                         </p>
                     </div>
                 </div>
             )}
 
             {(stage === 'uploading' || stage === 'processing') && (
-                <div className="flex flex-col items-center gap-4 animate-fade-in">
-                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center"
-                        style={{ background: 'rgba(92,124,250,0.12)' }}>
-                        <File size={24} style={{ color: 'var(--brand)' }} />
+                <div className="flex flex-col items-center gap-5 animate-fade-in relative z-10">
+                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-inner animate-pulse-slow relative"
+                        style={{ background: 'linear-gradient(135deg, rgba(79,70,229,0.15), rgba(6,182,212,0.1))' }}>
+                        <div className="absolute inset-0 rounded-2xl border border-indigo-500/30 animate-ping opacity-20" />
+                        <File size={28} className="text-cyan-500 drop-shadow-[0_0_8px_rgba(6,182,212,0.2)]" />
                     </div>
-                    <p className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>{statusText}</p>
-                    <div className="w-full max-w-xs">
-                        <div className="flex justify-between text-xs mb-1.5" style={{ color: 'var(--text-muted)' }}>
-                            <span>Processing</span><span>{progress}%</span>
+                    <p className="text-sm font-semibold text-indigo-600 tracking-wide">{statusText}</p>
+                    <div className="w-full max-w-sm">
+                        <div className="flex justify-between text-xs font-medium mb-2 text-slate-500 uppercase tracking-wider">
+                            <span>Indexing</span><span className="text-indigo-600">{progress}%</span>
                         </div>
-                        <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--surface-2)' }}>
-                            <div className="h-full rounded-full transition-all duration-500"
-                                style={{ width: `${progress}%`, background: 'linear-gradient(90deg, #5c7cfa, #91a7ff)' }} />
+                        <div className="w-full h-2 rounded-full overflow-hidden bg-slate-200 shadow-inner">
+                            <div className="h-full rounded-full transition-all duration-500 ease-out"
+                                style={{
+                                    width: `${progress}%`,
+                                    background: 'linear-gradient(90deg, #4f46e5, #0ea5e9, #4f46e5)',
+                                    backgroundSize: '200% 100%',
+                                    animation: 'shimmer 2s linear infinite'
+                                }} />
                         </div>
                     </div>
                 </div>
             )}
 
             {stage === 'done' && (
-                <div className="flex flex-col items-center gap-3 animate-fade-in">
-                    <CheckCircle size={40} style={{ color: 'var(--success)' }} />
-                    <p className="font-semibold text-sm" style={{ color: 'var(--success)' }}>{statusText}</p>
+                <div className="flex flex-col items-center gap-4 animate-fade-in relative z-10">
+                    <div className="relative">
+                        <div className="absolute inset-0 bg-emerald-500/20 rounded-full blur-md" />
+                        <CheckCircle size={48} className="text-emerald-500 drop-shadow-sm relative z-10" />
+                    </div>
+                    <p className="font-semibold text-base text-emerald-600">{statusText}</p>
                     <button onClick={(e) => { e.stopPropagation(); reset(); }}
-                        className="text-xs underline" style={{ color: 'var(--text-muted)' }}>
-                        Upload another
+                        className="text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors underline decoration-slate-300 hover:decoration-indigo-400 underline-offset-4 mt-2">
+                        Upload another document
                     </button>
                 </div>
             )}
 
             {stage === 'error' && (
-                <div className="flex flex-col items-center gap-3 animate-fade-in">
-                    <AlertCircle size={40} style={{ color: '#f87171' }} />
-                    <p className="text-sm font-medium text-red-400">{errorMsg}</p>
+                <div className="flex flex-col items-center gap-4 animate-fade-in relative z-10">
+                    <div className="relative">
+                        <div className="absolute inset-0 bg-red-500/20 rounded-full blur-md" />
+                        <AlertCircle size={48} className="text-red-500 drop-shadow-sm relative z-10" />
+                    </div>
+                    <p className="text-sm font-medium text-red-600 max-w-xs">{errorMsg}</p>
                     <button onClick={(e) => { e.stopPropagation(); reset(); }}
-                        className="btn-primary text-xs">
+                        className="btn-primary mt-2">
                         Try again
                     </button>
                 </div>

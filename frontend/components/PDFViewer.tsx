@@ -44,23 +44,24 @@ export default function PDFViewer({ pdfUrl, targetPage }: Props) {
     }
 
     return (
-        <div className="flex flex-col h-full" style={{ background: 'var(--surface)' }}>
+        <div className="flex flex-col h-full bg-white relative">
+            {/* ── Background decoration ──────────────────────────── */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none z-0" />
 
             {/* ── Toolbar ──────────────────────────────────────── */}
-            <div className="flex items-center justify-between px-4 py-3 border-b flex-shrink-0"
-                style={{ borderColor: 'var(--border)' }}>
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200/60 bg-white/70 backdrop-blur-md flex-shrink-0 relative z-10">
 
                 {/* Page navigation */}
                 <div className="flex items-center gap-2">
                     <button onClick={prev} disabled={currentPage <= 1}
-                        className="p-1.5 rounded-lg disabled:opacity-30 hover:bg-white/5 transition-colors">
+                        className="p-1.5 rounded-lg disabled:opacity-40 hover:bg-slate-100 text-slate-500 transition-colors">
                         <ChevronLeft size={16} />
                     </button>
-                    <span className="text-sm font-medium min-w-[80px] text-center">
+                    <span className="text-sm font-bold text-slate-700 min-w-[80px] text-center bg-slate-50 px-3 py-1 rounded-md border border-slate-200/50">
                         {numPages ? `${currentPage} / ${numPages}` : '—'}
                     </span>
                     <button onClick={next} disabled={currentPage >= numPages}
-                        className="p-1.5 rounded-lg disabled:opacity-30 hover:bg-white/5 transition-colors">
+                        className="p-1.5 rounded-lg disabled:opacity-40 hover:bg-slate-100 text-slate-500 transition-colors">
                         <ChevronRight size={16} />
                     </button>
                 </div>
@@ -68,26 +69,25 @@ export default function PDFViewer({ pdfUrl, targetPage }: Props) {
                 {/* Zoom controls */}
                 <div className="flex items-center gap-2">
                     <button onClick={() => setScale((s) => Math.max(0.5, s - 0.25))}
-                        className="p-1.5 rounded-lg hover:bg-white/5 transition-colors">
+                        className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors">
                         <ZoomOut size={16} />
                     </button>
-                    <span className="text-xs font-mono w-12 text-center" style={{ color: 'var(--text-muted)' }}>
+                    <span className="text-xs font-bold font-mono w-12 text-center text-slate-400">
                         {Math.round(scale * 100)}%
                     </span>
                     <button onClick={() => setScale((s) => Math.min(2.5, s + 0.25))}
-                        className="p-1.5 rounded-lg hover:bg-white/5 transition-colors">
+                        className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition-colors">
                         <ZoomIn size={16} />
                     </button>
                 </div>
             </div>
 
             {/* ── PDF canvas ─────────────────────────────────── */}
-            <div className="flex-1 overflow-auto flex justify-center py-4 px-2">
+            <div className="flex-1 overflow-auto flex justify-center py-6 px-4 bg-slate-50/50 relative z-10">
                 {error ? (
-                    <div className="flex flex-col items-center justify-center gap-3 h-60"
-                        style={{ color: 'var(--text-muted)' }}>
-                        <FileX size={32} style={{ color: '#f87171' }} />
-                        <p className="text-sm text-red-400 text-center max-w-xs">{error}</p>
+                    <div className="flex flex-col items-center justify-center gap-3 h-60 text-slate-400">
+                        <FileX size={32} className="text-red-400" />
+                        <p className="text-sm text-red-500 font-medium text-center max-w-xs">{error}</p>
                     </div>
                 ) : (
                     <Document
@@ -101,7 +101,7 @@ export default function PDFViewer({ pdfUrl, targetPage }: Props) {
                         }}
                         loading={
                             <div className="flex items-center justify-center h-60 w-full">
-                                <div className="text-sm animate-pulse" style={{ color: 'var(--text-muted)' }}>
+                                <div className="text-sm font-medium animate-pulse text-indigo-400">
                                     Loading PDF…
                                 </div>
                             </div>
@@ -112,7 +112,7 @@ export default function PDFViewer({ pdfUrl, targetPage }: Props) {
                             scale={scale}
                             renderAnnotationLayer={true}
                             renderTextLayer={true}
-                            className="shadow-2xl rounded-lg overflow-hidden"
+                            className="shadow-xl rounded-xl overflow-hidden border border-slate-200/50 bg-white"
                         />
                     </Document>
                 )}
@@ -120,17 +120,17 @@ export default function PDFViewer({ pdfUrl, targetPage }: Props) {
 
             {/* ── Quick page jump strip ─────────────────────── */}
             {numPages > 0 && (
-                <div className="flex gap-1 overflow-x-auto px-4 py-2 border-t flex-shrink-0"
-                    style={{ borderColor: 'var(--border)' }}>
+                <div className="flex gap-1 overflow-x-auto px-4 py-3 border-t border-slate-200/60 bg-white/70 backdrop-blur-md flex-shrink-0 relative z-10">
                     {Array.from({ length: numPages }, (_, i) => i + 1).map((p) => (
                         <button
                             key={p}
                             onClick={() => setCurrentPage(p)}
-                            className="flex-shrink-0 w-7 h-7 rounded-lg text-xs font-medium transition-all duration-150"
+                            className="flex-shrink-0 w-8 h-8 rounded-lg text-xs font-bold transition-all duration-200 shadow-sm"
                             style={{
-                                background: currentPage === p ? 'var(--brand)' : 'var(--surface-2)',
-                                color: currentPage === p ? '#fff' : 'var(--text-muted)',
-                                border: currentPage === p ? 'none' : '1px solid var(--border)',
+                                background: currentPage === p ? 'linear-gradient(135deg, #06b6d4, #6366f1)' : '#f8fafc',
+                                color: currentPage === p ? '#fff' : '#64748b',
+                                border: currentPage === p ? 'none' : '1px solid #e2e8f0',
+                                boxShadow: currentPage === p ? '0 4px 12px rgba(99,102,241,0.2)' : 'none'
                             }}
                         >
                             {p}

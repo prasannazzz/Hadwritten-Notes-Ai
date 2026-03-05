@@ -32,8 +32,9 @@ function buildPrompt(context, question, history = []) {
           .join('\n')
       : '';
 
-  return `You are a study assistant. Answer ONLY using the provided context from the user's handwritten notes.
-If the answer does not exist in the notes say exactly: "I don't have enough information in the notes."
+  return `You are a study assistant answering questions based ONLY on the provided handwritten notes.
+If the notes do not contain the answer, say exactly: "I don't have enough information in the notes."
+If the user asks for a summary or general overview, summarize the provided context.
 
 ${historyText ? `Conversation so far:\n${historyText}\n` : ''}
 Context from notes:
